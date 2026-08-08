@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Propuesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet" onerror="this.remove()">
+<style>
+  :root{
+    --red:#e0263a;
+    --red-dark:#a2101f;
+    --pink:#ff6fa8;
+    --pink-light:#ffb3d1;
+    --navy:#0a0e2a;
+    --navy-deep:#050714;
+    --gold:#ffd76a;
+    --white-web:#f4f6ff;
+    --font-display: 'Bangers', 'Segoe UI', system-ui, sans-serif;
+    --font-body: 'Baloo 2', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; padding:0; height:100%;
+    font-family: var(--font-body);
+    background: var(--navy-deep);
+    overflow:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  /* ---------- BACKGROUND ---------- */
+  #bg{
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(255,111,168,0.18), transparent 45%),
+      radial-gradient(ellipse at 80% 80%, rgba(224,38,58,0.22), transparent 50%),
+      linear-gradient(180deg, #0a0e2a 0%, #120a2e 45%, #2a0a1e 100%);
+    overflow:hidden;
+  }
+
+  .stars{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 30% 60%, #fff, transparent),
+      radial-gradient(1px 1px at 50% 10%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 70% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 85% 70%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 95% 25%, #fff, transparent),
+      radial-gradient(1px 1px at 15% 85%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 60% 90%, #fff, transparent);
+    opacity:0.55;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:0.35;} to{opacity:0.75;} }
+
+  .skyline{
+    position:absolute; bottom:0; left:0; width:100%; height:32%;
+    background:
+      linear-gradient(to top, var(--navy-deep) 0%, transparent 100%),
+      repeating-linear-gradient(90deg,
+        #0d1030 0 40px,
+        #100c26 40px 75px,
+        #0d1030 75px 110px,
+        #14102e 110px 150px);
+    clip-path: polygon(0% 100%, 0% 40%, 4% 40%, 4% 55%, 8% 55%, 8% 20%, 13% 20%, 13% 60%, 18% 60%, 18% 35%, 23% 35%, 23% 65%, 29% 65%, 29% 10%, 34% 10%, 34% 50%, 40% 50%, 40% 30%, 46% 30%, 46% 70%, 52% 70%, 52% 15%, 58% 15%, 58% 45%, 64% 45%, 64% 25%, 70% 25%, 70% 60%, 76% 60%, 76% 5%, 82% 5%, 82% 55%, 88% 55%, 88% 30%, 94% 30%, 94% 65%, 100% 65%, 100% 100%);
+    opacity:0.85;
+  }
+  .skyline::after{
+    content:''; position:absolute; inset:0;
+    background-image:
+      radial-gradient(1px 1px at 5% 45%, var(--gold), transparent),
+      radial-gradient(1px 1px at 12% 30%, var(--gold), transparent),
+      radial-gradient(1px 1px at 20% 55%, var(--pink), transparent),
+      radial-gradient(1px 1px at 33% 25%, var(--gold), transparent),
+      radial-gradient(1px 1px at 47% 45%, var(--pink), transparent),
+      radial-gradient(1px 1px at 60% 30%, var(--gold), transparent),
+      radial-gradient(1px 1px at 71% 40%, var(--pink), transparent),
+      radial-gradient(1px 1px at 83% 25%, var(--gold), transparent),
+      radial-gradient(1px 1px at 90% 45%, var(--pink), transparent);
+    opacity:0.9;
+  }
+
+  .moon{
+    position:absolute; top:8%; right:10%;
+    width:70px; height:70px; border-radius:50%;
+    background: radial-gradient(circle at 35% 35%, #fff8e8, var(--gold) 70%);
+    box-shadow: 0 0 40px 10px rgba(255,215,106,0.35);
+  }
+
+  /* corner webs */
+  .corner-web{ position:absolute; width:150px; height:150px; opacity:0.35; z-index:1; pointer-events:none; }
+  .corner-web svg{ width:100%; height:100%; }
+  .cw-tl{ top:-10px; left:-10px; }
+  .cw-tr{ top:-10px; right:-10px; transform:scaleX(-1); }
+  .cw-bl{ bottom:-10px; left:-10px; transform:scaleY(-1); }
+  .cw-br{ bottom:-10px; right:-10px; transform:scale(-1,-1); }
+
+  /* floating hearts */
+  .heart-field{ position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+  .float-heart{
+    position:absolute; bottom:-40px; font-size:18px; opacity:0.8;
+    animation-name: floatUp; animation-timing-function: ease-in; animation-iteration-count:infinite;
+    filter: drop-shadow(0 0 4px rgba(255,111,168,0.6));
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.85; }
+    90%{ opacity:0.6; }
+    100%{ transform: translateY(-110vh) translateX(var(--drift,20px)) rotate(25deg); opacity:0; }
+  }
+
+  .sparkle{
+    position:absolute; width:4px; height:4px; border-radius:50%;
+    background: var(--gold); box-shadow:0 0 6px 2px rgba(255,215,106,0.8);
+    animation: sparkle 2.4s ease-in-out infinite;
+  }
+  @keyframes sparkle{ 0%,100%{opacity:0; transform:scale(0.4);} 50%{opacity:1; transform:scale(1);} }
+
+  /* ---------- SPIDER DUO ---------- */
+  .spider-scene{
+    position:fixed; inset:0; z-index:9999; pointer-events:none;
+    display:flex; align-items:flex-start; justify-content:center;
+  }
+  .thread{
+    position:absolute; top:0; width:2px; background: rgba(244,246,255,0.5);
+  }
+  .thread-red{ left:38%; height:34%; transform-origin:top; animation: swingRed 4.5s ease-in-out infinite; }
+  .thread-pink{ left:62%; height:30%; transform-origin:top; animation: swingPink 4.5s ease-in-out infinite 0.3s; }
+  @keyframes swingRed{ 0%,100%{ transform:rotate(-8deg);} 50%{ transform:rotate(6deg);} }
+  @keyframes swingPink{ 0%,100%{ transform:rotate(7deg);} 50%{ transform:rotate(-6deg);} }
+
+  .spider-fig{ position:absolute; top:100%; transform:translate(-50%,-2px); }
+  .spider-fig svg{ display:block; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+  .fig-red{ width:22px; }
+  .fig-pink{ width:20px; }
+  @media (min-width:600px){
+    .fig-red{ width:26px; }
+    .fig-pink{ width:24px; }
+  }
+
+  .spider-scene.together .thread-red{ left:44%; animation: swingRed 4.5s ease-in-out infinite; }
+  .spider-scene.together .thread-pink{ left:56%; animation: swingPink 4.5s ease-in-out infinite 0.3s; }
+
+  /* ---------- LAYOUT ---------- */
+  .stage{
+    position:relative; z-index:5;
+    width:100%; height:100vh; height:100dvh;
+    display:flex; align-items:center; justify-content:center;
+    padding: 20px;
+  }
+
+  .card{
+    position:relative;
+    width:100%; max-width:480px;
+    background: linear-gradient(160deg, rgba(20,14,40,0.92), rgba(10,8,28,0.95));
+    border:2px solid rgba(255,111,168,0.35);
+    border-radius:22px;
+    padding: 38px 28px 34px;
+    text-align:center;
+    box-shadow: 0 0 0 1px rgba(224,38,58,0.15), 0 25px 60px -15px rgba(0,0,0,0.7), 0 0 40px -5px rgba(255,111,168,0.25);
+    backdrop-filter: blur(6px);
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 14px);
+    pointer-events:none;
+  }
+  .card-web-corner{ position:absolute; width:70px; height:70px; opacity:0.25; }
+  .cwc-tl{ top:-6px; left:-6px; }
+  .cwc-br{ bottom:-6px; right:-6px; transform:scale(-1,-1); }
+
+  .eyebrow{
+    font-family: var(--font-body); font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; font-size:11px; color: var(--pink-light);
+    opacity:0.75; margin-bottom:10px;
+  }
+
+  .headline{
+    font-family: var(--font-display), var(--font-body);
+    font-size: clamp(28px, 7vw, 40px);
+    color: var(--white-web);
+    line-height:1.15;
+    margin:0 0 6px;
+    text-shadow: 0 0 18px rgba(255,111,168,0.45), 2px 2px 0 var(--red-dark);
+    letter-spacing:0.5px;
+  }
+  .headline .accent{ color: var(--pink); }
+
+  .subtext{
+    font-family: var(--font-body); font-weight:600;
+    font-size: clamp(16px, 4vw, 19px);
+    color: rgba(244,246,255,0.85);
+    margin: 14px 0 26px;
+  }
+
+  .big-invite{
+    font-family: var(--font-display), var(--font-body);
+    font-size: clamp(24px, 6.5vw, 34px);
+    color: var(--gold);
+    margin: 6px 0 20px;
+    line-height:1.25;
+    text-shadow: 0 0 16px rgba(255,215,106,0.4);
+  }
+
+  .btn-row{
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+    min-height:64px;
+  }
+
+  .btn{
+    font-family: var(--font-body); font-weight:700; font-size:16px;
+    padding:14px 26px; border-radius:50px; border:none; cursor:pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    user-select:none; -webkit-tap-highlight-color: transparent;
+  }
+  .btn-yes{
+    background: linear-gradient(135deg, var(--red), var(--pink));
+    color:#fff;
+    box-shadow: 0 8px 20px -6px rgba(224,38,58,0.7), 0 0 0 2px rgba(255,255,255,0.08) inset;
+    animation: pulseYes 2.2s ease-in-out infinite;
+  }
+  .btn-yes:hover{ transform: translateY(-3px) scale(1.05); filter:brightness(1.1); box-shadow: 0 12px 26px -6px rgba(224,38,58,0.85); }
+  .btn-yes:active{ transform: translateY(0) scale(0.97); }
+  @keyframes pulseYes{ 0%,100%{ box-shadow:0 8px 20px -6px rgba(224,38,58,0.7);} 50%{ box-shadow:0 8px 26px -4px rgba(255,111,168,0.9);} }
+
+  .btn-no{
+    background: rgba(244,246,255,0.08);
+    color: rgba(244,246,255,0.75);
+    border:1.5px solid rgba(244,246,255,0.25);
+    position: relative;
+  }
+  .btn-no.escaping{
+    position:absolute;
+    transition: left 0.32s cubic-bezier(.2,1.4,.4,1), top 0.32s cubic-bezier(.2,1.4,.4,1), transform 0.32s ease;
+  }
+  .btn-no:hover{ filter:brightness(1.15); }
+
+  .footnote{
+    margin-top:22px; font-size:13px; color: rgba(244,246,255,0.4); font-weight:600;
+  }
+
+  /* screen transitions */
+  .screen{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    padding:20px;
+    opacity:0; transform: scale(0.94) translateY(14px);
+    pointer-events:none;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .screen.active{ opacity:1; transform:scale(1) translateY(0); pointer-events:auto; position:relative; }
+
+  .screen-wrap{ position:relative; width:100%; max-width:480px; min-height: 320px; }
+
+  /* final screen extras */
+  .final-emoji-row{ font-size:28px; margin:14px 0 4px; letter-spacing:4px; }
+  .final-sub{ font-size:14px; color: rgba(244,246,255,0.55); margin-top:18px; font-weight:600; }
+
+  .confetti-layer{ position:fixed; inset:0; z-index:8; pointer-events:none; overflow:hidden; }
+  .confetti{
+    position:absolute; top:-20px; width:9px; height:14px; opacity:0.9;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall{
+    to{ transform: translateY(110vh) rotate(540deg); opacity:0.3; }
+  }
+
+  @media (max-width:420px){
+    .card{ padding:30px 18px 26px; }
+    .btn{ padding:12px 20px; font-size:14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="skyline"></div>
+</div>
+
+<div class="heart-field" id="heartField"></div>
+
+<div class="spider-scene" id="spiderScene">
+  <div class="thread thread-red">
+    <div class="spider-fig fig-red">
+      <svg viewBox="0 0 40 40" fill="none">
+        <!-- patitas -->
+        <g stroke="#0a0a0a" stroke-width="2" stroke-linecap="round">
+          <path d="M15 17 Q6 14 3 8"/>
+          <path d="M15 20 Q4 20 1 18"/>
+          <path d="M15 23 Q5 27 2 32"/>
+          <path d="M25 17 Q34 14 37 8"/>
+          <path d="M25 20 Q36 20 39 18"/>
+          <path d="M25 23 Q35 27 38 32"/>
+        </g>
+        <!-- abdomen -->
+        <ellipse cx="20" cy="24" rx="9" ry="10" fill="#c8102e"/>
+        <path d="M20 15 Q14 24 20 33 Q26 24 20 15" fill="#0a0a0a"/>
+        <!-- cabeza -->
+        <circle cx="20" cy="14" r="6.5" fill="#c8102e"/>
+        <path d="M20 8.5 Q16 14 20 19.5 Q24 14 20 8.5" fill="#0a0a0a"/>
+        <ellipse cx="17" cy="13" rx="2.6" ry="1.9" fill="#f4f6ff"/>
+        <ellipse cx="23" cy="13" rx="2.6" ry="1.9" fill="#f4f6ff"/>
+      </svg>
+    </div>
+  </div>
+  <div class="thread thread-pink">
+    <div class="spider-fig fig-pink">
+      <svg viewBox="0 0 40 40" fill="none">
+        <!-- patitas -->
+        <g stroke="#c8437c" stroke-width="2" stroke-linecap="round">
+          <path d="M15 17 Q6 14 3 8"/>
+          <path d="M15 20 Q4 20 1 18"/>
+          <path d="M15 23 Q5 27 2 32"/>
+          <path d="M25 17 Q34 14 37 8"/>
+          <path d="M25 20 Q36 20 39 18"/>
+          <path d="M25 23 Q35 27 38 32"/>
+        </g>
+        <!-- abdomen -->
+        <ellipse cx="20" cy="24" rx="9" ry="10" fill="#ffffff"/>
+        <path d="M20 15 Q14 24 20 33 Q26 24 20 15" fill="#ff6fa8"/>
+        <!-- cabeza -->
+        <circle cx="20" cy="14" r="6.5" fill="#ffffff"/>
+        <path d="M20 8.5 Q16 14 20 19.5 Q24 14 20 8.5" fill="#ff6fa8"/>
+        <ellipse cx="17" cy="13" rx="2.6" ry="1.9" fill="#2a0a1e"/>
+        <ellipse cx="23" cy="13" rx="2.6" ry="1.9" fill="#2a0a1e"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="stage">
+
+  <!-- SCREEN 1 -->
+  <div class="screen active" id="screen1">
+    <div class="card">
+      <div class="card-web-corner cwc-tl" aria-hidden="true"></div>
+      <div class="card-web-corner cwc-br" aria-hidden="true"></div>
+      <h1 class="headline">Tengo una propuesta para ti… <span class="accent">🕷️</span></h1>
+      <p class="subtext">¿Quieres escucharla?</p>
+      <div class="btn-row" id="row1">
+        <button class="btn btn-yes" id="yes1">Sí ❤️</button>
+        <button class="btn btn-no" id="no1">No 😌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div class="screen" id="screen2">
+    <div class="card">
+      <div class="card-web-corner cwc-tl" aria-hidden="true"></div>
+      <div class="card-web-corner cwc-br" aria-hidden="true"></div>
+      <h1 class="headline">Entonces tengo algo que proponerte… <span class="accent">🕷️</span></h1>
+      <p class="big-invite">Te invito mañana al cine a ver Spider-Man. 🍿</p>
+      <p class="subtext">¿Quieres ir conmigo?</p>
+      <div class="btn-row" id="row2">
+        <button class="btn btn-yes" id="yes2">Sí, obvio ❤️</button>
+        <button class="btn btn-no" id="no2">No 😌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div class="screen" id="screen3">
+    <div class="card">
+      <div class="card-web-corner cwc-tl" aria-hidden="true"></div>
+      <div class="card-web-corner cwc-br" aria-hidden="true"></div>
+      <div class="eyebrow">Confirmado</div>
+      <h1 class="headline">Sabía que dirías que sí! <span class="accent">❤️</span></h1>
+      <p class="big-invite">Te veo mañana. 🎬</p>
+      <div class="final-emoji-row">🕸️❤️</div>
+      <p class="subtext" style="margin-top:0;">Será nuestra cita de cine 😉</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- reusable corner web svg template kept out of DOM loop, injected via JS -->
+<template id="webSvgTemplate">
+  <svg viewBox="0 0 150 150">
+    <g stroke="#f4f6ff" stroke-width="1" fill="none">
+      <path d="M0,0 L150,150"/>
+      <path d="M0,0 L110,0"/>
+      <path d="M0,0 L0,110"/>
+      <path d="M0,0 Q30,10 45,40"/>
+      <path d="M0,0 Q10,30 40,45"/>
+      <path d="M0,0 Q55,20 80,75"/>
+      <path d="M0,0 Q20,55 75,80"/>
+      <path d="M0,0 Q75,35 110,115"/>
+      <path d="M0,0 Q35,75 115,110"/>
+      <path d="M8,8 L4,22 M18,18 L6,30 M30,30 L14,42 M45,45 L28,58 M62,62 L46,74 M80,80 L64,92"/>
+    </g>
+  </svg>
+</template>
+
+<script>
+(function(){
+  // ---- inject corner webs into #bg ----
+  var tpl = document.getElementById('webSvgTemplate');
+  var positions = ['cw-tl','cw-tr','cw-bl','cw-br'];
+  var bg = document.getElementById('bg');
+  positions.forEach(function(pos){
+    var wrap = document.createElement('div');
+    wrap.className = 'corner-web ' + pos;
+    wrap.appendChild(tpl.content.cloneNode(true));
+    bg.appendChild(wrap);
+  });
+  // small webs in card corners too
+  document.querySelectorAll('.card-web-corner').forEach(function(el){
+    el.appendChild(tpl.content.cloneNode(true));
+  });
+
+  // ---- floating hearts ----
+  var heartField = document.getElementById('heartField');
+  var heartEmojis = ['❤️','💗','🕸️','✨'];
+  function spawnHeart(){
+    var h = document.createElement('div');
+    h.className = 'float-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    var startX = Math.random()*100;
+    var drift = (Math.random()*80-40) + 'px';
+    var duration = 7 + Math.random()*6;
+    var size = 14 + Math.random()*14;
+    h.style.left = startX + 'vw';
+    h.style.fontSize = size + 'px';
+    h.style.setProperty('--drift', drift);
+    h.style.animationDuration = duration + 's';
+    heartField.appendChild(h);
+    setTimeout(function(){ h.remove(); }, duration*1000 + 500);
+  }
+  for(var i=0;i<6;i++){ setTimeout(spawnHeart, i*900); }
+  setInterval(spawnHeart, 1400);
+
+  // ---- sparkles inside cards ----
+  function spawnSparkle(container){
+    var s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = (Math.random()*94+3) + '%';
+    s.style.top = (Math.random()*94+3) + '%';
+    s.style.animationDelay = (Math.random()*1.5) + 's';
+    container.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 2600);
+  }
+  document.querySelectorAll('.card').forEach(function(card){
+    setInterval(function(){
+      if(card.closest('.screen').classList.contains('active')){
+        spawnSparkle(card);
+      }
+    }, 700);
+  });
+
+  // ---- dodging "No" buttons ----
+  function makeDodgy(btn, card){
+    btn.addEventListener('pointerenter', function(e){ dodge(); });
+    btn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(); }, {passive:false});
+    btn.addEventListener('click', function(e){ e.preventDefault(); dodge(); });
+
+    function dodge(){
+      var cardRect = card.getBoundingClientRect();
+      var btnRect = btn.getBoundingClientRect();
+
+      if(!btn.classList.contains('escaping')){
+        btn.classList.add('escaping');
+        btn.style.left = (btnRect.left - cardRect.left) + 'px';
+        btn.style.top = (btnRect.top - cardRect.top) + 'px';
+        // force reflow
+        btn.offsetHeight;
+      }
+
+      var maxLeft = cardRect.width - btnRect.width - 10;
+      var maxTop = cardRect.height - btnRect.height - 10;
+      maxLeft = Math.max(maxLeft, 10);
+      maxTop = Math.max(maxTop, 10);
+
+      var newLeft = 10 + Math.random()*maxLeft;
+      var newTop = 10 + Math.random()*maxTop;
+
+      btn.style.left = newLeft + 'px';
+      btn.style.top = newTop + 'px';
+    }
+  }
+
+  makeDodgy(document.getElementById('no1'), document.getElementById('screen1').querySelector('.card'));
+  makeDodgy(document.getElementById('no2'), document.getElementById('screen2').querySelector('.card'));
+
+  // ---- screen transitions ----
+  function goTo(fromId, toId){
+    var from = document.getElementById(fromId);
+    var to = document.getElementById(toId);
+    from.classList.remove('active');
+    setTimeout(function(){
+      to.classList.add('active');
+    }, 60);
+  }
+
+  document.getElementById('yes1').addEventListener('click', function(){
+    goTo('screen1','screen2');
+  });
+  document.getElementById('yes2').addEventListener('click', function(){
+    goTo('screen2','screen3');
+    document.getElementById('spiderScene').classList.add('together');
+    launchConfetti();
+  });
+
+  // ---- confetti on final screen ----
+  function launchConfetti(){
+    var layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    document.body.appendChild(layer);
+    var colors = ['#e0263a','#ff6fa8','#ffd76a','#f4f6ff','#0a1a4d'];
+    var count = 60;
+    for(var i=0;i<count;i++){
+      (function(){
+        var c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random()*100 + 'vw';
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDuration = (2.5 + Math.random()*2) + 's';
+        c.style.animationDelay = (Math.random()*1.2) + 's';
+        c.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+        layer.appendChild(c);
+      })();
+    }
+    setTimeout(function(){ layer.remove(); }, 6000);
+    // keep sprinkling a bit more softly for a while
+    var bursts = 0;
+    var burstInterval = setInterval(function(){
+      bursts++;
+      if(bursts>4){ clearInterval(burstInterval); return; }
+      for(var j=0;j<15;j++){
+        var c2 = document.createElement('div');
+        c2.className = 'confetti';
+        c2.style.position='fixed';
+        c2.style.top='-20px';
+        c2.style.left = Math.random()*100 + 'vw';
+        c2.style.width='9px'; c2.style.height='14px'; c2.style.zIndex='8';
+        c2.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c2.style.animation = 'confettiFall ' + (2.5+Math.random()*2) + 's linear forwards';
+        c2.style.borderRadius = Math.random()>0.5 ? '50%' : '2px';
+        document.body.appendChild(c2);
+        (function(el){ setTimeout(function(){ el.remove(); }, 5000); })(c2);
+      }
+    }, 1000);
+  }
+})();
+</script>
+
+</body>
+</html>
